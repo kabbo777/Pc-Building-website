@@ -3,16 +3,25 @@ ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
 session_start();
-include("dbconnect.php");
 
+if (!isset($_SESSION['UserID'])) {
+    header("Location: index.php");
+    exit();
+}
 
+include("DBconnect.php");
 
 $userID = (int) $_SESSION['UserID'];
 
 // Fetch builds using prepared statement
 $stmt = $conn->prepare("SELECT * FROM Builds WHERE UserID = ? ORDER BY CreatedAt DESC");
+if (!$stmt) {
+    die("Prepare failed: " . $conn->error);
+}
 $stmt->bind_param("i", $userID);
-$stmt->execute();
+if (!$stmt->execute()) {
+    die("Execute failed: " . $stmt->error);
+}
 $result = $stmt->get_result();
 ?>
 <!DOCTYPE html>

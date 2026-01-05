@@ -1,10 +1,14 @@
 <?php
 session_start();
-include("dbconnect.php");
 
+if (!isset($_SESSION['UserID'])) {
+    header("Location: index.php");
+    exit();
+}
 
+include("DBconnect.php");
 
-$userID = $_SESSION['UserID'];
+$userID = (int) $_SESSION['UserID'];
 $componentsByType = [];
 $result = $conn->query("SELECT * FROM Components ORDER BY Type, Brand, Model");
 while ($row = $result->fetch_assoc()) {
@@ -31,15 +35,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['components'])) {
         $stmt->close();
     }
 
-    // Save build if requested
+// Save build if requested
     if (isset($_POST['save_build']) && !empty($_POST['build_name'])) {
         $buildName = $_POST['build_name'];
         $componentData = json_encode($selected);
         $stmt = $conn->prepare("INSERT INTO Builds (UserID, BuildName, Components, TotalPrice) VALUES (?, ?, ?, ?)");
+        if (!$stmt) {
+            die("Prepare failed: " . $conn->error);
+        }
         $stmt->bind_param("issd", $userID, $buildName, $componentData, $total);
-        $stmt->execute();
+        if ($stmt->execute()) {
+            $buildSaved = true;
+        } else {
+            die("Execute failed: " . $stmt->error);
+        }
         $stmt->close();
-        $buildSaved = true;
     }
 }
 ?>

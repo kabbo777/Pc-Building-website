@@ -1,6 +1,6 @@
 <?php
 session_start();
-include("dbconnect.php");
+include("DBconnect.php");
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = trim($_POST['email']);

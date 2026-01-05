@@ -1,5 +1,5 @@
 <?php
-include("dbconnect.php");
+include("DBconnect.php");
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $comp1 = $_POST['comp1'];

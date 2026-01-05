@@ -1,5 +1,5 @@
 <?php
-include("dbconnect.php");
+include("DBconnect.php");
 $result = $conn->query("SELECT * FROM Components");
 ?>
 <!DOCTYPE html>

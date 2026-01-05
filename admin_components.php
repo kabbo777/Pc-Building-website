@@ -1,6 +1,6 @@
 <?php
 session_start();
-include("dbconnect.php");
+include("DBconnect.php");
 
 // Access control
 if (!isset($_SESSION['UserID']) || !isset($_SESSION['IsAdmin']) || !$_SESSION['IsAdmin']) {
