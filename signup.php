@@ -1,17 +1,22 @@
 <?php
-include("dbconnect.php");
+include("DBconnect.php");
 
 if($_SERVER["REQUEST_METHOD"] == "POST"){
     $name = $_POST['name'];
     $email = $_POST['email'];
     $password = $_POST['password'];
 
-    $sql = "INSERT INTO User (Name, Email, Password) VALUES ('$name','$email','$password')";
-    if($conn->query($sql) === TRUE){
+    $stmt = $conn->prepare("INSERT INTO user (Name, Email, Password) VALUES (?, ?, ?)");
+    if (!$stmt) {
+        die("Prepare failed: " . $conn->error);
+    }
+    $stmt->bind_param("sss", $name, $email, $password);
+    if($stmt->execute()){
         echo "<p style='color:green;text-align:center;'>Registration successful! <a href='index.php'>Sign In</a></p>";
     } else {
-        echo "<p style='color:red;text-align:center;'>Error: " . $conn->error . "</p>";
+        echo "<p style='color:red;text-align:center;'>Error: " . $stmt->error . "</p>";
     }
+    $stmt->close();
 }
 ?>
 <!DOCTYPE html>

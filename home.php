@@ -1,6 +1,11 @@
 <?php
 session_start();
 
+if (!isset($_SESSION['UserID'])) {
+    header("Location: index.php");
+    exit();
+}
+
 ?>
 <!DOCTYPE html>
 <html>
@@ -85,7 +90,7 @@ session_start();
       <div class="card">
         <h3>View Saved Builds</h3>
         <p>Access and edit your previously saved configurations.</p>
-        <a href="builds.php">My Builds</a>
+        <a href="mybuilds.php">My Builds</a>
       </div>
       <div class="card">
         <h3>Browse Components</h3>

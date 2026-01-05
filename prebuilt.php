@@ -1,6 +1,6 @@
 <?php
-include("dbconnect.php");
-$sql = "SELECT * FROM PrebuiltPCs";
+include("DBconnect.php");
+$sql = "SELECT * FROM prebuiltpcs";
 $result = $conn->query($sql);
 ?>
 <!DOCTYPE html>

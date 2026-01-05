@@ -1,22 +1,33 @@
 <?php
 session_start();
-include("dbconnect.php");
+include("DBconnect.php");
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = $_POST['email'];
     $password = $_POST['password'];
 
-    $sql = "SELECT * FROM User WHERE Email='$email' AND Password='$password'";
-    $result = $conn->query($sql);
+    $stmt = $conn->prepare("SELECT * FROM user WHERE Email = ?");
+    if (!$stmt) {
+        die("Prepare failed: " . $conn->error);
+    }
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+    $result = $stmt->get_result();
 
     if ($result->num_rows > 0) {
         $row = $result->fetch_assoc();
-        $_SESSION['UserID'] = $row['UserID'];
-        $_SESSION['Name'] = $row['Name'];
-        header("Location: home.php");
+        if ($password === $row['Password']) {
+            $_SESSION['UserID'] = $row['userID'];
+            $_SESSION['Name'] = $row['Name'];
+            header("Location: home.php");
+            exit();
+        } else {
+            $error = "Invalid email or password.";
+        }
     } else {
         $error = "Invalid email or password.";
     }
+    $stmt->close();
 }
 ?>
 <!DOCTYPE html>
